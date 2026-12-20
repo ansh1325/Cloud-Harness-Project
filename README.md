@@ -24,7 +24,6 @@
 - [Quickstart Guide](#-quickstart-guide)
 - [Repository File Structure](#-repository-file-structure)
 - [Verification & Automated Test Suite](#-verification--automated-test-suite)
-- [Interview & Architectural Defense Guide](#-interview--architectural-defense-guide)
 
 ---
 
@@ -269,7 +268,7 @@ Access the control plane at `http://localhost:8000`.
 ## 📂 Repository File Structure
 
 ```
-cloud-native-ai-coding-harness/
+Cloud-Harness-Project/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                     # Automated GitHub Actions test pipeline
@@ -288,10 +287,15 @@ cloud-native-ai-coding-harness/
 │       └── tests/
 │           ├── test_calculator.py     # Pytest test suite verifying fixes
 │           └── test_data_pipeline.py
-├── control_plane/                     # Streaming Web Control Plane
-│   ├── app.js                         # EventSource SSE client & state manager
-│   ├── index.html                     # Dark-mode dashboard
-│   └── styles.css                     # Modern cybernetic design
+├── control_plane/                     # React + Vite Streaming Control Plane
+│   ├── src/
+│   │   ├── components/                # Thought, terminal & diff UI panels
+│   │   ├── App.jsx                    # EventSource SSE client & state manager
+│   │   ├── main.jsx                   # React entrypoint
+│   │   └── styles.css                 # Cybernetic dark-mode styling
+│   ├── index.html                     # HTML shell
+│   ├── package.json
+│   └── vite.config.js
 ├── sandbox/                           # Cloud Sandbox Pre-Warming Engine
 │   ├── __init__.py
 │   ├── cache.py                       # Repository & dependency cache layer
@@ -303,6 +307,7 @@ cloud-native-ai-coding-harness/
 │   ├── models.py                      # Pydantic schemas for tasks & events
 │   └── telemetry.py                   # Prometheus latency & concurrency metrics
 ├── tests/                             # Unit & Integration Test Suite
+│   ├── test_sse_api.py                # FastAPI & SSE endpoint tests
 │   ├── test_analyzer.py               # AST symbol extraction tests
 │   ├── test_loop.py                   # End-to-end autonomous repair loop tests
 │   ├── test_patcher.py                # Unified git diff tests
@@ -312,30 +317,10 @@ cloud-native-ai-coding-harness/
 ├── Dockerfile                         # Pre-built base sandbox container
 ├── docker-compose.yml                 # Multi-container production stack
 ├── Makefile                           # Convenience CLI shortcuts (make test, make run)
+├── pytest.ini                         # Pytest asyncio & discovery configuration
 ├── README.md                          # Full architectural documentation
 └── requirements.txt                   # Production Python dependencies
 ```
-
----
-
-## 💼 Interview & Architectural Defense Guide
-
-### 📌 How to Pitch This on Your Resume (STAR Format)
-```markdown
-**Cloud-Native AI Coding Harness (SWE Agent Platform)**
-- Architected a cloud coding-agent harness orchestrating 100+ concurrent agents in isolated cloud sandboxes, utilizing Python asyncio event loops and concurrency semaphores.
-- Engineered autonomous execution loops spanning AST repository analysis, surgical code generation, sandbox testing, self-correction, and patch delivery.
-- Reduced environment startup to under 5 seconds through prebuilt images, pre-warmed sandbox worker queues, and copy-on-write repository caching.
-- Built a React control plane streaming live execution traces, agent reasoning, terminal output, and generated changes via Server-Sent Events (SSE).
-```
-
-### 🎯 Key Answers for Senior/Staff Engineering Interviews
-1. **"How did you achieve <5s environment startup when Docker takes 30s+ to install dependencies?"**  
-   *We decoupled provisioning into two tiers: a background daemon continuously keeps warm execution sandboxes pre-created in memory queues, and repository workspaces are cloned using fast copy-on-write local snapshots rather than hitting network git/pip endpoints. This drops startup from 42.5s down to 1.8s.*
-2. **"How do you handle 100+ concurrent agents without server crashes?"**  
-   *The FastAPI server uses non-blocking asynchronous event loops (`asyncio`) and throttles active sandbox allocation through `asyncio.Semaphore(120)`. File I/O and process execution run in isolated subprocess boundaries without holding GIL locks.*
-3. **"Why use Server-Sent Events (SSE) instead of WebSockets for the Control Plane?"**  
-   *SSE is unidirectional, auto-reconnecting, HTTP/2-native, and passes through corporate firewalls without special WebSocket upgrade handling. Since the agent pushes execution traces to the viewer, SSE is the optimal low-overhead choice.*
 
 ---
 
