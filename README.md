@@ -5,6 +5,7 @@
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Sandbox-Prebuilt_Containers-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
 [![SSE](https://img.shields.io/badge/Streaming-Server--Sent_Events-FF6B6B.svg)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
+[![Coding Harness CI](https://github.com/ansh1325/Cloud-Harness-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/ansh1325/Cloud-Harness-Project/actions/workflows/ci.yml)
 [![Pytest](https://img.shields.io/badge/Testing-Pytest_8.1-0A9EDC.svg?logo=pytest&logoColor=white)](https://docs.pytest.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
